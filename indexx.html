@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة صحة - الاستعلام عن الإجازات المرضية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f3f7f8;
+      --white: #ffffff;
+      --text-dark: #2c3539;
+      --text-muted: #7a868c;
+      --green-btn: #218850;
+      --green-hover: #1a6e40;
+      --border-color: #e2e8ec;
+      --seha-blue: #4ea3d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      text-align: right;
+    }
+
+    .ar-title { font-size: 20px; font-weight: 800; color: #1e293b; }
+    .en-title { font-size: 21px; font-weight: 700; color: #1e293b; }
+    .sub-title { font-size: 9px; font-weight: 700; color: #334155; }
+    .logo-icon { width: 58px; height: 48px; }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background-color: var(--seha-blue);
+      border-radius: 2px;
+    }
+
+    /* المحتوى الرئيسي */
+    .main-content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 18px 50px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .breadcrumb a { text-decoration: none; color: #64748b; font-weight: 600; }
+    .breadcrumb .current { color: #94a3b8; }
+
+    .hero-section {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .hero-section h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #2b3238;
+      margin-bottom: 14px;
+    }
+
+    .hero-section p {
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.75;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* البطاقات */
+    .card-box {
+      background-color: var(--white);
+      border-radius: 14px;
+      padding: 26px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid #edf2f5;
+      margin-bottom: 24px;
+    }
+
+    .card-box h2 {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 800;
+      color: #2b3238;
+      margin-bottom: 20px;
+    }
+
+    .admin-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--green-btn);
+    }
+
+    .form-group input:disabled {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-weight: 600;
+      text-align: center;
+      border-color: #cbd5e1;
+      opacity: 1;
+    }
+
+    /* صندوق الرابط المولد - سطر واحد */
+    .short-link-panel {
+      margin-top: 22px;
+      padding: 16px;
+      background: #f0fdf4;
+      border: 2px solid #22c55e;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .short-link-panel p {
+      font-size: 14px;
+      font-weight: 800;
+      color: #166534;
+      margin-bottom: 10px;
+    }
+
+    .single-line-link {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      background: #ffffff;
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      direction: ltr;
+      text-align: left;
+      white-space: nowrap;
+      overflow-x: auto;
+      margin-bottom: 10px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      flex: 1;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .preview-link-btn {
+      flex: 1;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* سجل الروابط المحفوظة على الجوال للتعديل السريع */
+    .saved-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .saved-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .saved-info strong {
+      display: block;
+      font-size: 14px;
+      color: #1e293b;
+    }
+
+    .saved-info small {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .saved-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: none;
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: white;
+    }
+
+    .btn-edit { background: #0284c7; }
+    .btn-copy { background: #1e293b; }
+    .btn-del { background: #dc2626; }
+
+    /* تفاصيل النتيجة للزبون */
+    .divider {
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      margin: 22px 0 20px;
+    }
+
+    .result-details {
+      text-align: right;
+      padding-bottom: 8px;
+    }
+
+    .detail-row {
+      margin-bottom: 18px;
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 14px;
+      color: #7c858e;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: #262b30;
+    }
+
+    .error-banner {
+      background-color: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--green-btn);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 13px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:hover { background-color: var(--green-hover); }
+
+    .secondary-btn {
+      width: 100%;
+      background-color: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 6px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* التذييل */
+    .site-footer {
+      background-color: var(--white);
+      border-top: 1px solid var(--border-color);
+      padding: 36px 22px 45px;
+    }
+
+    .footer-container { max-width: 680px; margin: 0 auto; }
+    .footer-col { margin-bottom: 28px; }
+    .footer-col h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #2b3238;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eef2f5;
+      margin-bottom: 14px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; font-size: 14px; color: #475569; }
+    .footer-col ul li a { text-decoration: none; color: #475569; }
+    .contact-list li { display: flex; align-items: center; gap: 10px; }
+    .contact-list .work-hours { align-items: flex-start; }
+    .social-boxes { display: flex; gap: 10px; }
+    .s-box {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      color: #1e293b;
+      background: var(--white);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #eef2f5;
+      font-size: 13px;
+      color: #475569;
+    }
+    .footer-bottom p { margin-bottom: 8px; }
+    .legal-links { display: flex; justify-content: center; gap: 16px; margin: 16px 0 24px; flex-wrap: wrap; }
+    .legal-links a { color: #334155; text-decoration: underline; font-size: 13px; }
+
+    /* الشعارات السفلية */
+    .partners-logos {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-emblem-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-align: right;
+    }
+
+    .emblem-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #166534;
+      line-height: 1.15;
+    }
+
+    .emblem-sub {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand-logo" id="logo-home-btn" title="العودة لصفحة الإدخال والتعديل">
+        <div class="logo-text">
+          <span class="ar-title">صحة</span>
+          <span class="en-title">Seha</span>
+          <span class="sub-title">By Lean</span>
+        </div>
+        <svg class="logo-icon" viewBox="0 0 68 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="4" width="20" height="3.2" rx="1.6" fill="#9dd5f3"/>
+          <rect x="40" y="9.5" width="21" height="3.2" rx="1.6" fill="#9dd5f3"/>
+          <rect x="36" y="15" width="22" height="3.2" rx="1.6" fill="#9dd5f3"/>
+          <rect x="8" y="20.5" width="11" height="3.2" rx="1.6" fill="#9dd5f3"/>
+          <rect x="32" y="20.5" width="22" height="3.2" rx="1.6" fill="#9dd5f3"/>
+          <rect x="11" y="26" width="40" height="3.2" rx="1.6" fill="#9dd5f3"/>
+          <rect x="14" y="31.5" width="33" height="3.2" rx="1.6" fill="#9dd5f3"/>
+          <rect x="17" y="37" width="26" height="3.2" rx="1.6" fill="#9dd5f3"/>
+          <rect x="20" y="42.5" width="19" height="3.2" rx="1.6" fill="#9dd5f3"/>
+          <rect x="23" y="48" width="12" height="3.2" rx="1.6" fill="#9dd5f3"/>
+        </svg>
+      </div>
+
+      <button class="menu-btn" aria-label="القائمة">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main-content">
+
+    <!-- 1. واجهة الإدخال والتعديل من الجوال -->
+    <div id="creator-view">
+      <section class="card-box">
+        <div style="text-align: center;">
+          <span class="admin-badge">لوحة الإدارة والتعديل من الجوال</span>
+        </div>
+        <h2 id="form-mode-title">إضافة بيانات زبون جديد</h2>
+
+        <form id="admin-form" autocomplete="off">
+          <div class="form-group">
+            <label>رمز الخدمة (المربع الأول للزبون)</label>
+            <input type="text" id="adm-code" placeholder="مثال: GSL261207123" required>
+          </div>
+
+          <div class="form-group">
+            <label>رقم الهوية / الإقامة (المربع الثاني للزبون)</label>
+            <input type="text" id="adm-id" placeholder="مثال: 1138527351" required>
+          </div>
+
+          <div class="form-group">
+            <label>الاسم</label>
+            <input type="text" id="adm-name" placeholder="مثال: أروى عبيد البركاتي" required>
+          </div>
+
+          <div class="form-group">
+            <label>تاريخ إصدار تقرير الإجازة</label>
+            <input type="date" id="adm-issue" required>
+          </div>
+
+          <div class="form-group">
+            <label>تبدأ من</label>
+            <input type="date" id="adm-start" required>
+          </div>
+
+          <div class="form-group">
+            <label>وحتى</label>
+            <input type="date" id="adm-end" required>
+          </div>
+
+          <div class="form-group">
+            <label>المدة بالأيام</label>
+            <input type="number" id="adm-days" placeholder="مثال: 1" required>
+          </div>
+
+          <div class="form-group">
+            <label>اسم الطبيب</label>
+            <input type="text" id="adm-doctor" placeholder="مثال: فيصل عبد الرحمن حميد المالكي" required>
+          </div>
+
+          <div class="form-group">
+            <label>المسمى الوظيفي</label>
+            <input type="text" id="adm-title" placeholder="مثال: طبيب عام" required>
+          </div>
+
+          <button type="submit" id="generate-btn" class="submit-btn">
+            <span>حفظ وتوليد الرابط</span>
+          </button>
+
+          <button type="button" id="clear-form-btn" class="secondary-btn">
+            تفريغ الحقول لإضافة زبون جديد
+          </button>
+        </form>
+
+        <!-- مربع الرابط المطبوع في سطر واحد -->
+        <div id="short-link-panel" class="short-link-panel hidden">
+          <p>✓ تم حفظ البيانات وتوليد الرابط! انسخه وأرسله للزبون:</p>
+          <input type="text" id="final-short-url" class="single-line-link" readonly>
+          <div class="actions-row">
+            <button type="button" id="copy-url-btn" class="copy-btn">نسخ الرابط</button>
+            <button type="button" id="open-customer-view-btn" class="preview-link-btn">معاينة صفحة الزبون</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- سجل الزبائن المحفوظ على جوالك للتعديل السريع -->
+      <section id="history-card" class="card-box hidden">
+        <h2>السجلات المحفوظة على جوالك</h2>
+        <div id="saved-list" class="saved-list"></div>
+      </section>
+    </div>
+
+    <!-- 2. واجهة التحقق الخاصة بالزبون -->
+    <div id="customer-view" class="hidden">
+      <nav class="breadcrumb">
+        <a href="#">الرئيسية</a>
+        <span class="sep">&rsaquo;</span>
+        <a href="#">الاستعلامات</a>
+        <span class="sep">&rsaquo;</span>
+        <span class="current">الإجازات المرضية</span>
+      </nav>
+
+      <section class="hero-section">
+        <h1>الإجازات المرضية</h1>
+        <p>
+          خدمة الاستعلام عن الإجازات المرضية تتيح لك الاستعلام عن حالة طلبك للإجازة ويمكنك طباعتها عن طريق تطبيق صحتي
+        </p>
+      </section>
+
+      <section class="card-box">
+        <h2>الاستعلام عن إجازة مرضية</h2>
+
+        <form id="inquiry-form" autocomplete="off">
+          <div class="form-group">
+            <label for="service-code">رمز الخدمة</label>
+            <input type="text" id="service-code" placeholder="أدخل رمز الخدمة" required>
+          </div>
+
+          <div class="form-group">
+            <label for="id-number">رقم الهوية / الإقامة</label>
+            <input type="text" id="id-number" placeholder="أدخل رقم الهوية / الإقامة" required>
+          </div>
+
+          <div id="error-msg" class="error-banner hidden">
+            لا توجد بيانات مطابقة لرمز الخدمة ورقم الهوية المدخلين.
+          </div>
+
+          <div id="result-details" class="result-details hidden">
+            <hr class="divider">
+
+            <div class="detail-row">
+              <span class="detail-label">الاسم:</span>
+              <strong class="detail-value" id="res-name"></strong>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">تاريخ إصدار تقرير الإجازة:</span>
+              <strong class="detail-value" id="res-issue"></strong>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">تبدأ من:</span>
+              <strong class="detail-value" id="res-start"></strong>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">وحتى:</span>
+              <strong class="detail-value" id="res-end"></strong>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">المدة بالأيام:</span>
+              <strong class="detail-value" id="res-days"></strong>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">اسم الطبيب:</span>
+              <strong class="detail-value" id="res-doctor"></strong>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">المسمى الوظيفي:</span>
+              <strong class="detail-value" id="res-title"></strong>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="submit-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>استعلام</span>
+          </button>
+
+          <button type="button" id="reset-btn" class="submit-btn hidden">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>استعلام جديد</span>
+          </button>
+        </form>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- التذييل -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>عن صحة</h3>
+        <ul>
+          <li><a href="#">عن صحة</a></li>
+          <li><a href="#">المنظومة الصحية</a></li>
+          <li><a href="#">شركاؤنا</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>الخدمات و المعلومات</h3>
+        <ul>
+          <li><a href="#">الخدمات</a></li>
+          <li><a href="#">صحة بلس</a></li>
+          <li><a href="#">الأسئلة الشائعة</a></li>
+          <li><a href="#">الأثر البيئي</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>تواصل معنا</h3>
+        <ul class="contact-list">
+          <li><span class="icon">📞</span><span dir="ltr">920002005</span></li>
+          <li><span class="icon">✉️</span><span dir="ltr">support@seha.sa</span></li>
+          <li><span class="icon">💬</span><span dir="ltr">920002005</span></li>
+          <li class="work-hours">
+            <span class="icon">🕒</span>
+            <div>
+              <div>أوقات العمل: الأحد حتى الخميس</div>
+              <div>8 ص - 11 م</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>تابعنا على</h3>
+        <div class="social-boxes">
+          <a href="#" class="s-box" aria-label="X">𝕏</a>
+          <a href="#" class="s-box" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>أدوات الاتاحة والوصول</h3>
+        <div class="social-boxes">
+          <button type="button" class="s-box" aria-label="أدوات الوصول">♿</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">منصة <strong>صحة</strong> معتمدة من قبل وزارة الصحة &copy; 2026</p>
+        <p class="powered">بدعم وتطوير لين لخدمات الأعمال</p>
+        <div class="legal-links">
+          <a href="#">دليل الاستخدام</a>
+          <a href="#">الشروط و الاحكام</a>
+          <a href="#">سياسة الخصوصية</a>
+        </div>
+
+        <!-- الشعارات السفلية الظاهرة في أسفل التذييل -->
+        <div class="partners-logos">
+          <div class="logo-emblem-box">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="16" stroke="#166534" stroke-width="1.5"/>
+              <path d="M10 19C13 22 16 22 18 18C20 22 23 22 26 19" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 9V16" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="emblem-title">البيانات والذكاء<span class="emblem-sub">الاصطناعي</span></div>
+          </div>
+
+          <div class="logo-emblem-box">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <path d="M18 6C14 11 14 17 18 22C22 17 22 11 18 6Z" fill="#15803d"/>
+              <path d="M9 18L27 28M27 18L9 28" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <div class="emblem-title">وزارة الصحة<span class="emblem-sub">Ministry of Health</span></div>
+          </div>
+
+          <div class="logo-emblem-box">
+            <div class="emblem-title" style="color:#0284c7;">لين<span class="emblem-sub">Lean Business</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const creatorView = document.getElementById('creator-view');
+    const customerView = document.getElementById('customer-view');
+    const logoHomeBtn = document.getElementById('logo-home-btn');
+
+    const adminForm = document.getElementById('admin-form');
+    const formModeTitle = document.getElementById('form-mode-title');
+    const clearFormBtn = document.getElementById('clear-form-btn');
+    const shortLinkPanel = document.getElementById('short-link-panel');
+    const finalShortUrl = document.getElementById('final-short-url');
+    const copyUrlBtn = document.getElementById('copy-url-btn');
+    const openCustomerViewBtn = document.getElementById('open-customer-view-btn');
+
+    const historyCard = document.getElementById('history-card');
+    const savedList = document.getElementById('saved-list');
+
+    const inquiryForm = document.getElementById('inquiry-form');
+    const codeInput = document.getElementById('service-code');
+    const idInput = document.getElementById('id-number');
+    const resultDetails = document.getElementById('result-details');
+    const errorMsg = document.getElementById('error-msg');
+    const submitBtn = document.getElementById('submit-btn');
+    const resetBtn = document.getElementById('reset-btn');
+
+    let activeRecord = null;
+    let generatedLink = '';
+
+    // ترميز وفك ترميز البيانات في سطر واحد متكامل صالح للدخول المباشر
+    function packData(arr) {
+      const str = JSON.stringify(arr);
+      return btoa(unescape(encodeURIComponent(str)))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+    }
+
+    function unpackData(token) {
+      try {
+        let cleanToken = decodeURIComponent(token).trim();
+        let b64 = cleanToken.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const str = decodeURIComponent(escape(atob(b64)));
+        const arr = JSON.parse(str);
+        if (Array.isArray(arr) && arr.length >= 9) {
+          return {
+            c: arr[0],
+            i: arr[1],
+            n: arr[2],
+            iss: arr[3],
+            s: arr[4],
+            e: arr[5],
+            d: arr[6],
+            doc: arr[7],
+            t: arr[8]
+          };
+        }
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    function fillFormForEdit(record) {
+      document.getElementById('adm-code').value = record.c || '';
+      document.getElementById('adm-id').value = record.i || '';
+      document.getElementById('adm-name').value = record.n || '';
+      document.getElementById('adm-issue').value = record.iss || '';
+      document.getElementById('adm-start').value = record.s || '';
+      document.getElementById('adm-end').value = record.e || '';
+      document.getElementById('adm-days').value = record.d || '';
+      document.getElementById('adm-doctor').value = record.doc || '';
+      document.getElementById('adm-title').value = record.t || '';
+      formModeTitle.textContent = 'تعديل بيانات: ' + (record.n || '');
+    }
+
+    function initApp() {
+      const rawHash = window.location.hash ? window.location.hash.substring(1).trim() : '';
+      const isEditMode = new URLSearchParams(window.location.search).get('edit') === '1';
+
+      renderSavedHistory();
+
+      if (rawHash) {
+        const parsed = unpackData(rawHash);
+        if (parsed) {
+          if (isEditMode) {
+            fillFormForEdit(parsed);
+            creatorView.classList.remove('hidden');
+            customerView.classList.add('hidden');
+            return;
+          }
+          activeRecord = parsed;
+          creatorView.classList.add('hidden');
+          customerView.classList.remove('hidden');
+          return;
+        }
+      }
+
+      creatorView.classList.remove('hidden');
+      customerView.classList.add('hidden');
+    }
+
+    let logoClicks = 0;
+    logoHomeBtn.addEventListener('click', () => {
+      logoClicks++;
+      if (!customerView.classList.contains('hidden')) {
+        if (logoClicks >= 3 && activeRecord) {
+          fillFormForEdit(activeRecord);
+          creatorView.classList.remove('hidden');
+          customerView.classList.add('hidden');
+          logoClicks = 0;
+        }
+        setTimeout(() => { logoClicks = 0; }, 1500);
+      } else {
+        history.pushState('', document.title, window.location.pathname);
+        initApp();
+      }
+    });
+
+    clearFormBtn.addEventListener('click', () => {
+      adminForm.reset();
+      formModeTitle.textContent = 'إضافة بيانات زبون جديد';
+      shortLinkPanel.classList.add('hidden');
+      history.pushState('', document.title, window.location.pathname);
+    });
+
+    adminForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const valuesArray = [
+        document.getElementById('adm-code').value.trim(),
+        document.getElementById('adm-id').value.trim(),
+        document.getElementById('adm-name').value.trim(),
+        document.getElementById('adm-issue').value,
+        document.getElementById('adm-start').value,
+        document.getElementById('adm-end').value,
+        document.getElementById('adm-days').value,
+        document.getElementById('adm-doctor').value.trim(),
+        document.getElementById('adm-title').value.trim()
+      ];
+
+      const token = packData(valuesArray);
+      const baseUrl = window.location.origin + window.location.pathname;
+      generatedLink = `${baseUrl}#${token}`;
+
+      saveToLocalHistory({
+        code: valuesArray[0],
+        id: valuesArray[1],
+        name: valuesArray[2],
+        token: token,
+        url: generatedLink
+      });
+
+      finalShortUrl.value = generatedLink;
+      shortLinkPanel.classList.remove('hidden');
+      shortLinkPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      renderSavedHistory();
+    });
+
+    function saveToLocalHistory(entry) {
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem('seha_records_history') || '[]');
+      } catch (e) { list = []; }
+
+      list = list.filter(item => item.code !== entry.code);
+      list.unshift(entry);
+      localStorage.setItem('seha_records_history', JSON.stringify(list));
+    }
+
+    function renderSavedHistory() {
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem('seha_records_history') || '[]');
+      } catch (e) { list = []; }
+
+      if (list.length === 0) {
+        historyCard.classList.add('hidden');
+        return;
+      }
+
+      historyCard.classList.remove('hidden');
+      savedList.innerHTML = '';
+
+      list.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'saved-item';
+        div.innerHTML = `
+          <div class="saved-info">
+            <strong>${escapeHtml(item.name)}</strong>
+            <small>رمز: ${escapeHtml(item.code)} | هوية: ${escapeHtml(item.id)}</small>
+          </div>
+          <div class="saved-btns">
+            <button type="button" class="mini-btn btn-edit" data-idx="${index}">تعديل</button>
+            <button type="button" class="mini-btn btn-copy" data-idx="${index}">نسخ</button>
+            <button type="button" class="mini-btn btn-del" data-idx="${index}">حذف</button>
+          </div>
+        `;
+        savedList.appendChild(div);
+      });
+
+      savedList.querySelectorAll('.btn-edit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = list[btn.dataset.idx];
+          const parsed = unpackData(item.token);
+          if (parsed) {
+            fillFormForEdit(parsed);
+            generatedLink = item.url;
+            finalShortUrl.value = item.url;
+            shortLinkPanel.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+
+      savedList.querySelectorAll('.btn-copy').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = list[btn.dataset.idx];
+          copyTextUniversal(item.url, btn, 'تم ✓');
+        });
+      });
+
+      savedList.querySelectorAll('.btn-del').forEach(btn => {
+        btn.addEventListener('click', () => {
+          list.splice(btn.dataset.idx, 1);
+          localStorage.setItem('seha_records_history', JSON.stringify(list));
+          renderSavedHistory();
+        });
+      });
+    }
+
+    copyUrlBtn.addEventListener('click', () => {
+      copyTextUniversal(finalShortUrl.value, copyUrlBtn, 'تم النسخ ✓');
+    });
+
+    function copyTextUniversal(text, buttonEl, successLabel) {
+      const origLabel = buttonEl.textContent;
+      const origBg = buttonEl.style.background;
+
+      const temp = document.createElement('input');
+      temp.type = 'text';
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      temp.setSelectionRange(0, text.length);
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+
+      buttonEl.textContent = successLabel;
+      buttonEl.style.background = '#15803d';
+      setTimeout(() => {
+        buttonEl.textContent = origLabel;
+        buttonEl.style.background = origBg;
+      }, 2000);
+    }
+
+    openCustomerViewBtn.addEventListener('click', () => {
+      if (generatedLink) {
+        window.location.href = generatedLink;
+      }
+    });
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const enteredCode = codeInput.value.trim();
+      const enteredId = idInput.value.trim();
+
+      errorMsg.classList.add('hidden');
+
+      if (activeRecord && activeRecord.c === enteredCode && activeRecord.i === enteredId) {
+        document.getElementById('res-name').textContent = activeRecord.n;
+        document.getElementById('res-issue').textContent = activeRecord.iss;
+        document.getElementById('res-start').textContent = activeRecord.s;
+        document.getElementById('res-end').textContent = activeRecord.e;
+        document.getElementById('res-days').textContent = activeRecord.d;
+        document.getElementById('res-doctor').textContent = activeRecord.doc;
+        document.getElementById('res-title').textContent = activeRecord.t;
+
+        codeInput.disabled = true;
+        idInput.disabled = true;
+        resultDetails.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+        resetBtn.classList.remove('hidden');
+      } else {
+        errorMsg.classList.remove('hidden');
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      codeInput.disabled = false;
+      idInput.disabled = false;
+      codeInput.value = '';
+      idInput.value = '';
+      resultDetails.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      resetBtn.classList.add('hidden');
+      submitBtn.classList.remove('hidden');
+    });
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    window.addEventListener('hashchange', initApp);
+    initApp();
+  </script>
+</body>
+</html>
